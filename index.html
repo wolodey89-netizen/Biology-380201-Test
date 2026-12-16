@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дифференцированный зачет ОУДБ.11 Биология — 38.02.01</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --text: #1f2937; --muted: #6b7280;
+    --accent: #2563eb; --accent2: #1d4ed8; --danger: #dc2626;
+    --ok: #16a34a; --warn: #d97706; --border: #dbe3ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 18px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  }
+  h1 { margin: 0 0 8px; font-size: 24px; }
+  h2 { margin: 0 0 8px; font-size: 20px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; margin-bottom: 14px;
+  }
+  .pill {
+    display: inline-flex; gap: 8px; align-items: center;
+    padding: 8px 12px; border-radius: 999px;
+    background: #eef4ff; border: 1px solid #c7d7fe;
+    font-weight: 600; font-size: 14px;
+  }
+  .pill.danger { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .question { font-size: 18px; font-weight: 650; margin: 12px 0 14px; }
+  .options { display: grid; gap: 8px; }
+  label.option {
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 10px 12px; border: 1px solid var(--border);
+    border-radius: 10px; cursor: pointer; background: #fff;
+  }
+  label.option:hover { border-color: #93c5fd; background: #f8fbff; }
+  input[type="radio"] { margin-top: 3px; }
+  .text-input {
+    width: 100%; padding: 12px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 16px;
+  }
+  select {
+    padding: 10px; border: 1px solid var(--border); border-radius: 10px;
+    font-size: 15px; background: #fff; min-width: 170px;
+  }
+  .match-row, .seq-row {
+    display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;
+  }
+  .match-row .label, .seq-row .label { min-width: 260px; font-weight: 600; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button {
+    border: none; border-radius: 10px; padding: 11px 16px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    background: var(--accent); color: #fff;
+  }
+  button:hover { background: var(--accent2); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .hidden { display: none; }
+  .result {
+    margin-top: 12px; padding: 14px; border-radius: 12px;
+    border: 1px solid var(--border); background: #f8fafc;
+  }
+  .grade-ok { color: var(--ok); font-weight: 800; }
+  .grade-warn { color: var(--warn); font-weight: 800; }
+  .grade-bad { color: var(--danger); font-weight: 800; }
+  .small { font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+  th { background: #f1f5f9; }
+  .note {
+    margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+    background: #fffbeb; border: 1px solid #fde68a; font-size: 13px;
+  }
+  .start-fields { display: grid; gap: 10px; margin-top: 14px; }
+  .start-fields input {
+    width: 100%; padding: 12px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 16px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Дифференцированный зачёт по ОУДБ.11 «Биология»</h1>
+    <div class="sub">
+      Специальность 38.02.01 «Экономика и бухгалтерский учёт (по отраслям)».
+      В тесте 30 заданий. На каждое задание — ровно 1 минута, общее время — 30 минут.
+      Каждое зафиксированное переключение вкладки или потеря фокуса — штраф 1 балл.
+    </div>
+
+    <div id="startScreen">
+      <div class="note">
+        <b>Инструкция.</b> После нажатия «Начать тест» запускаются таймеры. Задания открываются по одному.
+        Не переключайте вкладку/экран: каждое переключение фиксируется и даёт штраф 1 балл.
+        Шкала: 90–100% — отлично, 80–90% — хорошо, 70–80% — удовлетворительно, ниже 70% — неудовлетворительно.
+      </div>
+
+      <div class="start-fields">
+        <input id="studentFio" type="text" placeholder="ФИО (необязательно)">
+        <input id="studentGroup" type="text" placeholder="Группа (необязательно)">
+      </div>
+
+      <div class="actions">
+        <button id="startBtn">Начать тест</button>
+      </div>
+    </div>
+
+    <div id="testScreen" class="hidden">
+      <div class="topbar">
+        <div class="pill">Вопрос: <span id="qCounter">1 / 30</span></div>
+        <div class="pill">Время на вопрос: <span id="qTimer" class="timer">01:00</span></div>
+        <div class="pill">Общее время: <span id="totalTimer" class="timer">30:00</span></div>
+        <div class="pill danger">
+          Переключений экрана: <span id="switchCount">0</span> ·
+          штраф: <span id="penaltyView">0</span>
+        </div>
+      </div>
+
+      <div id="questionArea"></div>
+
+      <div class="actions">
+        <button id="nextBtn">Ответить и перейти далее</button>
+      </div>
+    </div>
+
+    <div id="resultScreen" class="hidden">
+      <h2>Результат</h2>
+      <div id="resultBox" class="result"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbyMZcupQ95OkG2-ywU9iZwF7d-YGSSm3ndnjRh7qANK6ZWMJYnvYkK_J1FeAufPtGyK/exec';
+
+const QUESTIONS = [
+  {id:1, part:"А", type:"radio", text:"Наука о живых системах, их строении, развитии и взаимодействии с окружающей средой:",
+    options:[["а","биохимия"],["б","биология"],["в","бионика"],["г","геногеография"]], answer:"б"},
+
+  {id:2, part:"А", type:"radio", text:"Уровень организации жизни, на котором изучают популяции и виды:",
+    options:[["а","клеточный"],["б","организменный"],["в","популяционно-видовой"],["г","биосферный"]], answer:"в"},
+
+  {id:3, part:"А", type:"radio", text:"Свойство живых систем, обеспечивающее постоянство внутренней среды организма:",
+    options:[["а","раздражимость"],["б","гомеостаз"],["в","дискретность"],["г","наследственность"]], answer:"б"},
+
+  {id:4, part:"А", type:"radio", text:"Основные положения клеточной теории сформулировали:",
+    options:[["а","Г. Мендель и Т. Морган"],["б","Т. Шванн и М. Шлейден"],["в","Ч. Дарвин и Ж. Ламарк"],["г","Н. Вавилов и А. Северцов"]], answer:"б"},
+
+  {id:5, part:"А", type:"radio", text:"У прокариот отсутствует:",
+    options:[["а","цитоплазма"],["б","рибосомы"],["в","ядро с ядерной оболочкой"],["г","плазматическая мембрана"]], answer:"в"},
+
+  {id:6, part:"А", type:"radio", text:"Неклеточная форма жизни:",
+    options:[["а","бактерия"],["б","гриб"],["в","вирус"],["г","водоросль"]], answer:"в"},
+
+  {id:7, part:"А", type:"radio", text:"Антибиотики эффективны против:",
+    options:[["а","вирусов"],["б","бактерий"],["в","прионов"],["г","всех перечисленных объектов"]], answer:"б"},
+
+  {id:8, part:"А", type:"radio", text:"Мономер ДНК:",
+    options:[["а","аминокислота"],["б","нуклеотид"],["в","моносахарид"],["г","жирная кислота"]], answer:"б"},
+
+  {id:9, part:"А", type:"radio", text:"Процесс синтеза иРНК на матрице ДНК называется:",
+    options:[["а","репликация"],["б","транскрипция"],["в","трансляция"],["г","репарация"]], answer:"б"},
+
+  {id:10, part:"А", type:"radio", text:"Генетический код триплетен, это означает:",
+    options:[
+      ["а","одна аминокислота кодируется тремя нуклеотидами"],
+      ["б","один нуклеотид кодирует три аминокислоты"],
+      ["в","код универсален"],
+      ["г","код вырожден"]
+    ], answer:"а"},
+
+  {id:11, part:"А", type:"radio", text:"Автотрофный тип обмена веществ:",
+    options:[
+      ["а","использует готовые органические вещества"],
+      ["б","синтезирует органические вещества из неорганических"],
+      ["в","возможен только в анаэробных условиях"],
+      ["г","не требует энергии"]
+    ], answer:"б"},
+
+  {id:12, part:"А", type:"radio", text:"Фотосинтез протекает в:",
+    options:[["а","митохондриях"],["б","хлоропластах"],["в","рибосомах"],["г","лизосомах"]], answer:"б"},
+
+  {id:13, part:"А", type:"radio", text:"Биологическое значение митоза:",
+    options:[
+      ["а","образование гамет"],
+      ["б","сохранение числа хромосом в дочерних клетках"],
+      ["в","уменьшение числа хромосом вдвое"],
+      ["г","кроссинговер"]
+    ], answer:"б"},
+
+  {id:14, part:"А", type:"radio", text:"Кроссинговер происходит в:",
+    options:[["а","митозе"],["б","мейозе в профазе I"],["в","мейозе в анафазе II"],["г","интерфазе"]], answer:"б"},
+
+  {id:15, part:"А", type:"radio", text:"Гомеостаз — это:",
+    options:[["а","рост организма"],["б","постоянство внутренней среды"],["в","деление клетки"],["г","мутация"]], answer:"б"},
+
+  {id:16, part:"А", type:"radio", text:"Бесполое размножение:",
+    options:[
+      ["а","требует образования гамет"],
+      ["б","происходит с участием одной особи"],
+      ["в","всегда связано с оплодотворением"],
+      ["г","характерно только для животных"]
+    ], answer:"б"},
+
+  {id:17, part:"А", type:"radio", text:"Сперматогенез у животных приводит к образованию:",
+    options:[["а","яйцеклеток"],["б","сперматозоидов"],["в","зиготы"],["г","бластулы"]], answer:"б"},
+
+  {id:18, part:"А", type:"radio", text:"Прямое постэмбриональное развитие характерно для:",
+    options:[["а","бабочки"],["б","лягушки"],["в","человека"],["г","комара"]], answer:"в"},
+
+  {id:19, part:"А", type:"radio", text:"При моногибридном скрещивании гетерозигот Aa × Aa расщепление по фенотипу при полном доминировании:",
+    options:[["а","1:1"],["б","3:1"],["в","1:2:1"],["г","9:3:3:1"]], answer:"б"},
+
+  {id:20, part:"А", type:"radio", text:"Закон сцепленного наследования установил:",
+    options:[["а","Г. Мендель"],["б","Т. Морган"],["в","Н. Вавилов"],["г","Ч. Дарвин"]], answer:"б"},
+
+  {id:21, part:"В", type:"text", text:"Назовите два типа клеточной организации.",
+    answers:["прокариотический и эукариотический","прокариотическая и эукариотическая","прокариоты и эукариоты"],
+    keywordsAll:["прокариот","эукариот"],
+    placeholder:"Например: прокариотический и эукариотический"},
+
+  {id:22, part:"В", type:"text", text:"Какой процесс обеспечивает точное копирование ДНК перед делением клетки?",
+    answers:["репликация","репликация ДНК","редупликация"],
+    placeholder:"Краткий ответ"},
+
+  {id:23, part:"В", type:"text", text:"Укажите основной направляющий фактор эволюции.",
+    answers:["естественный отбор"],
+    placeholder:"Краткий ответ"},
+
+  {id:24, part:"В", type:"text", text:"Как называется элементарная единица эволюции?",
+    answers:["популяция"],
+    placeholder:"Краткий ответ"},
+
+  {id:25, part:"В", type:"text", text:"Назовите вид изменчивости, связанный с изменением генотипа.",
+    answers:["наследственная","мутационная","наследственная изменчивость","мутационная изменчивость"],
+    placeholder:"Краткий ответ"},
+
+  {id:26, part:"В", type:"text", text:"Какой метод применяют для выявления наследственных заболеваний до рождения?",
+    answers:["пренатальная диагностика","пренатальный скрининг"],
+    placeholder:"Краткий ответ"},
+
+  {id:27, part:"В", type:"radio", text:"Какое действие в офисе организации помогает снизить негативное воздействие на окружающую среду?",
+    options:[
+      ["а","смешивание бумаги, пластика и пищевых отходов"],
+      ["б","сдача макулатуры и других подходящих отходов на раздельный сбор"],
+      ["в","сжигание использованной бумаги во дворе"],
+      ["г","сброс жидких отходов в ливневую канализацию"]
+    ], answer:"б"},
+
+  {id:28, part:"С", type:"match", text:"Установите соответствие:",
+    rows:[
+      {key:"1", label:"1) транскрипция", options:["А","Б"]},
+      {key:"2", label:"2) трансляция", options:["А","Б"]}
+    ],
+    answer:{"1":"А","2":"Б"},
+    hint:"А) синтез иРНК на матрице ДНК; Б) сборка полипептида на рибосоме."},
+
+  {id:29, part:"С", type:"sequence", text:"Расположите стадии митоза в правильной последовательности:",
+    options:["профаза","метафаза","анафаза","телофаза"],
+    answer:["профаза","метафаза","анафаза","телофаза"]},
+
+  {id:30, part:"С", type:"text", text:"У человека кариотип 46,XX. Сколько хромосом в зрелой яйцеклетке?",
+    answers:["23"],
+    placeholder:"Число"}
+];
+
+const TOTAL_SECONDS = 30 * 60;
+const QUESTION_SECONDS = 60;
+
+let currentIndex = 0;
+let answers = {};
+let screenSwitches = 0;
+let testActive = false;
+let finished = false;
+let totalRemaining = TOTAL_SECONDS;
+let questionRemaining = QUESTION_SECONDS;
+let totalTimer = null;
+let questionTimer = null;
+let lastSwitchTime = 0;
+let studentFio = '';
+let studentGroup = '';
+
+const startScreen = document.getElementById("startScreen");
+const testScreen = document.getElementById("testScreen");
+const resultScreen = document.getElementById("resultScreen");
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const questionArea = document.getElementById("questionArea");
+const qCounter = document.getElementById("qCounter");
+const qTimerEl = document.getElementById("qTimer");
+const totalTimerEl = document.getElementById("totalTimer");
+const switchCountEl = document.getElementById("switchCount");
+const penaltyViewEl = document.getElementById("penaltyView");
+const resultBox = document.getElementById("resultBox");
+
+function normalize(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[^a-zа-я0-9]+/g, " ")
+    .trim();
+}
+
+function formatTime(sec) {
+  sec = Math.max(0, Math.floor(sec));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function updateSwitchView() {
+  switchCountEl.textContent = screenSwitches;
+  penaltyViewEl.textContent = screenSwitches;
+}
+
+function registerScreenSwitch() {
+  if (!testActive || finished) return;
+  const now = Date.now();
+  if (now - lastSwitchTime < 1000) return;
+  lastSwitchTime = now;
+  screenSwitches++;
+  updateSwitchView();
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) registerScreenSwitch();
+});
+window.addEventListener("blur", registerScreenSwitch);
+
+function renderQuestion() {
+  const q = QUESTIONS[currentIndex];
+  qCounter.textContent = (currentIndex + 1) + " / " + QUESTIONS.length;
+  nextBtn.textContent = currentIndex === QUESTIONS.length - 1
+    ? "Завершить тест"
+    : "Ответить и перейти далее";
+
+  let html = "";
+  html += `<div class="pill">Часть ${q.part}</div>`;
+  html += `<div class="question">${q.id}. ${q.text}</div>`;
+
+  if (q.type === "radio") {
+    html += `<div class="options">`;
+    q.options.forEach(([val, label]) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${q.id}" value="${val}">
+          <span><b>${val})</b> ${label}</span>
+        </label>`;
+    });
+    html += `</div>`;
+  } else if (q.type === "text") {
+    html += `<input class="text-input" type="text" id="q${q.id}" placeholder="${q.placeholder || ""}">`;
+  } else if (q.type === "match") {
+    html += `<div class="small">${q.hint || ""}</div>`;
+    html += `<div style="margin-top:10px">`;
+    q.rows.forEach(r => {
+      html += `
+        <div class="match-row">
+          <div class="label">${r.label}</div>
+          <select id="q${q.id}_${r.key}">
+            <option value="">—</option>
+            ${r.options.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+        </div>`;
+    });
+    html += `</div>`;
+  } else if (q.type === "sequence") {
+    html += `<div style="margin-top:10px">`;
+    for (let i = 1; i <= 4; i++) {
+      html += `
+        <div class="seq-row">
+          <div class="label">${i}-я стадия</div>
+          <select id="q${q.id}_${i}">
+            <option value="">—</option>
+            ${q.options.map(o => `<option value="${o}">${o}</option>`).join("")}
+          </select>
+        </div>`;
+    }
+    html += `</div>`;
+  }
+
+  questionArea.innerHTML = html;
+}
+
+function collectCurrentAnswer() {
+  const q = QUESTIONS[currentIndex];
+  if (q.type === "radio") {
+    const el = document.querySelector(`input[name="q${q.id}"]:checked`);
+    return el ? el.value : "";
+  }
+  if (q.type === "text") {
+    const el = document.getElementById(`q${q.id}`);
+    return el ? el.value.trim() : "";
+  }
+  if (q.type === "match") {
+    const obj = {};
+    q.rows.forEach(r => {
+      const el = document.getElementById(`q${q.id}_${r.key}`);
+      obj[r.key] = el ? el.value : "";
+    });
+    return obj;
+  }
+  if (q.type === "sequence") {
+    const arr = [];
+    for (let i = 1; i <= 4; i++) {
+      const el = document.getElementById(`q${q.id}_${i}`);
+      arr.push(el ? el.value : "");
+    }
+    return arr;
+  }
+  return "";
+}
+
+function saveCurrent() {
+  if (currentIndex < 0 || currentIndex >= QUESTIONS.length) return;
+  const q = QUESTIONS[currentIndex];
+  answers[q.id] = collectCurrentAnswer();
+}
+
+function checkAnswer(q, ans) {
+  if (q.type === "radio") return ans === q.answer;
+
+  if (q.type === "text") {
+    const n = normalize(ans);
+    if (!n) return false;
+
+    if (q.answers && q.answers.some(a => normalize(a) === n)) return true;
+    if (q.keywordsAll && q.keywordsAll.every(k => n.includes(normalize(k)))) return true;
+
+    if (q.id === 22) return n.includes("репликац") || n.includes("редупликац");
+    if (q.id === 25) return (n.includes("наследствен") && !n.includes("ненаслед")) || n.includes("мутацион");
+    if (q.id === 26) return n.includes("пренатальн");
+
+    return false;
+  }
+
+  if (q.type === "match") {
+    return q.rows.every(r => ans && ans[r.key] === q.answer[r.key]);
+  }
+
+  if (q.type === "sequence") {
+    return Array.isArray(ans) && q.answer.every((v, i) => ans[i] === v);
+  }
+
+  return false;
+}
+
+function updateTimersView() {
+  qTimerEl.textContent = formatTime(questionRemaining);
+  totalTimerEl.textContent = formatTime(totalRemaining);
+}
+
+function startQuestionTimer() {
+  clearInterval(questionTimer);
+  questionRemaining = QUESTION_SECONDS;
+  updateTimersView();
+
+  questionTimer = setInterval(() => {
+    if (finished) return;
+    questionRemaining--;
+    updateTimersView();
+
+    if (questionRemaining <= 0) {
+      clearInterval(questionTimer);
+      saveCurrent();
+
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        startQuestionTimer();
+      } else {
+        finishTest();
+      }
+    }
+  }, 1000);
+}
+
+function startTotalTimer() {
+  clearInterval(totalTimer);
+  totalRemaining = TOTAL_SECONDS;
+  updateTimersView();
+
+  totalTimer = setInterval(() => {
+    if (finished) return;
+    totalRemaining--;
+    updateTimersView();
+
+    if (totalRemaining <= 0) finishTest();
+  }, 1000);
+}
+
+function startTest() {
+  studentFio = document.getElementById("studentFio").value.trim();
+  studentGroup = document.getElementById("studentGroup").value.trim();
+
+  currentIndex = 0;
+  answers = {};
+  screenSwitches = 0;
+  finished = false;
+  testActive = true;
+  totalRemaining = TOTAL_SECONDS;
+  questionRemaining = QUESTION_SECONDS;
+  lastSwitchTime = 0;
+
+  updateSwitchView();
+  startScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  testScreen.classList.remove("hidden");
+
+  renderQuestion();
+  startQuestionTimer();
+  startTotalTimer();
+}
+
+function nextQuestion() {
+  if (finished) return;
+  saveCurrent();
+
+  if (currentIndex < QUESTIONS.length - 1) {
+    currentIndex++;
+    renderQuestion();
+    startQuestionTimer();
+  } else {
+    finishTest();
+  }
+}
+
+function sendStats(payload) {
+  if (!WEBAPP_URL || WEBAPP_URL.includes("ВСТАВЬТЕ")) {
+    return Promise.resolve({ ok: false, message: "URL веб-приложения не указан" });
+  }
+
+  return fetch(WEBAPP_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(payload)
+  })
+    .then(() => ({ ok: true, message: "Статистика отправлена" }))
+    .catch(err => ({ ok: false, message: "Ошибка отправки: " + err }));
+}
+
+function finishTest() {
+  if (finished) return;
+  finished = true;
+  testActive = false;
+
+  clearInterval(questionTimer);
+  clearInterval(totalTimer);
+
+  saveCurrent();
+
+  let correct = 0;
+  const details = [];
+
+  QUESTIONS.forEach(q => {
+    const ok = checkAnswer(q, answers[q.id]);
+    if (ok) correct++;
+    details.push({ id: q.id, ok });
+  });
+
+  const penalty = screenSwitches;
+  const finalScore = Math.max(0, correct - penalty);
+  const percent = (finalScore / QUESTIONS.length) * 100;
+
+  let grade = "неудовлетворительно";
+  let gradeClass = "grade-bad";
+
+  if (percent >= 90) {
+    grade = "отлично";
+    gradeClass = "grade-ok";
+  } else if (percent >= 80) {
+    grade = "хорошо";
+    gradeClass = "grade-ok";
+  } else if (percent >= 70) {
+    grade = "удовлетворительно";
+    gradeClass = "grade-warn";
+  }
+
+  const payload = {
+    fio: studentFio,
+    group: studentGroup,
+    correct: correct,
+    total: QUESTIONS.length,
+    percent: Number(percent.toFixed(1)),
+    penalty: penalty,
+    finalScore: finalScore,
+    grade: grade,
+    switches: screenSwitches
+  };
+
+  const detailRows = details.map(d =>
+    `<tr><td>${d.id}</td><td>${d.ok ? "✓ верно" : "— неверно/нет ответа"}</td></tr>`
+  ).join("");
+
+  resultBox.innerHTML = `
+    <div><b>Правильных ответов:</b> ${correct} из ${QUESTIONS.length}</div>
+    <div><b>Переключений экрана:</b> ${screenSwitches}</div>
+    <div><b>Штраф:</b> ${penalty} балл(ов)</div>
+    <div><b>Итоговый балл:</b> ${finalScore} из ${QUESTIONS.length}</div>
+    <div><b>Процент:</b> ${percent.toFixed(1)}%</div>
+    <div><b>Оценка:</b> <span class="${gradeClass}">${grade}</span></div>
+    <div class="small" id="sendStatus" style="margin-top:8px">Отправка статистики...</div>
+    <div class="small" style="margin-top:8px">
+      Шкала: 90–100% — отлично; 80–90% — хорошо; 70–80% — удовлетворительно.
+    </div>
+    <table>
+      <thead><tr><th>№ задания</th><th>Статус</th></tr></thead>
+      <tbody>${detailRows}</tbody>
+    </table>
+  `;
+
+  testScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+
+  sendStats(payload).then(res => {
+    const el = document.getElementById("sendStatus");
+    if (el) el.textContent = res.message;
+  });
+}
+
+startBtn.addEventListener("click", startTest);
+nextBtn.addEventListener("click", nextQuestion);
+</script>
+</body>
+</html>
